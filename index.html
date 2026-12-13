@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QUIZORA — Interactive Knowledge Arena</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
+
+  <div class="arena-backdrop" aria-hidden="true">
+    <span class="arena-shape arena-shape--ring"></span>
+    <span class="arena-shape arena-shape--pill"></span>
+    <span class="arena-shape arena-shape--dot"></span>
+  </div>
+
+  <div class="app-shell">
+    <header class="site-header">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="28" height="28" fill="none">
+            <rect x="2" y="2" width="28" height="28" rx="9" fill="#F4C95D" stroke="#20243A" stroke-width="2.5"/>
+            <path d="M16 7.5L18.4 13.6L24.5 16L18.4 18.4L16 24.5L13.6 18.4L7.5 16L13.6 13.6L16 7.5Z" fill="#3457D5" stroke="#20243A" stroke-width="1.5" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="brand-wordmark">QUIZORA</span>
+      </div>
+
+      <div class="header-badge">
+        <span class="header-badge-dot" aria-hidden="true"></span>
+        <span>Knowledge Arena</span>
+      </div>
+    </header>
+
+    <main id="main-content" class="arena-main" tabindex="-1">
+      <!-- ==================== WELCOME SCREEN ==================== -->
+      <section id="welcome-screen" class="card welcome-card" aria-labelledby="welcome-heading">
+        <div class="welcome-eyebrow">
+          <span class="pill pill--coral">Mixed Disciplines</span>
+          <span class="pill pill--ink-outline">12 Questions</span>
+        </div>
+
+        <h1 id="welcome-heading" class="welcome-title">Challenge what you know.</h1>
+
+        <p class="welcome-lead">
+          Step into QUIZORA—a fast, focused arena testing your instincts across general knowledge, science, technology, and logical reasoning.
+        </p>
+
+        <dl class="arena-specs" aria-label="Quiz details">
+          <div class="spec-tile spec-tile--mustard">
+            <dt class="spec-label">Topics</dt>
+            <dd class="spec-value">General, Science, Tech &amp; Logic</dd>
+          </div>
+          <div class="spec-tile spec-tile--cream">
+            <dt class="spec-label">Questions</dt>
+            <dd class="spec-value">12 Multiple-Choice</dd>
+          </div>
+          <div class="spec-tile spec-tile--coral">
+            <dt class="spec-label">Time Limit</dt>
+            <dd class="spec-value">20 Seconds / Question</dd>
+          </div>
+        </dl>
+
+        <section class="instructions-box" aria-labelledby="instructions-heading">
+          <h2 id="instructions-heading" class="instructions-heading">How to Play</h2>
+          <ol class="instructions-list">
+            <li>Choose one answer from the four options (click or press keys <kbd>1</kbd>–<kbd>4</kbd>).</li>
+            <li>Select <strong>Lock Answer</strong> to submit and reveal instant feedback before moving on.</li>
+            <li>Once locked, answers cannot be changed. If the 20-second timer runs out, the quiz advances automatically.</li>
+          </ol>
+        </section>
+
+        <div class="welcome-actions">
+          <button type="button" id="start-quiz-btn" class="btn btn--primary btn--large">
+            <span>START QUIZ</span>
+            <span class="btn-arrow" aria-hidden="true">→</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- ==================== QUIZ INTERFACE ==================== -->
+      <section id="quiz-screen" class="card quiz-card" aria-labelledby="question-heading" hidden>
+        <div class="quiz-telemetry">
+          <div class="telemetry-top">
+            <div class="question-meta">
+              <span id="question-counter" class="question-counter">Question 1 of 12</span>
+              <span id="question-category" class="pill pill--mustard">General Knowledge</span>
+            </div>
+
+            <div class="telemetry-right">
+              <div class="score-pill" aria-label="Current score">
+                <span class="score-pill-label">Score</span>
+                <span id="live-score" class="score-pill-value">0</span>
+              </div>
+
+              <div id="timer-badge" class="timer-pill" data-urgency="normal" aria-label="Time remaining for current question">
+                <svg class="timer-icon" viewBox="0 0 20 20" width="18" height="18" fill="none" aria-hidden="true">
+                  <circle cx="10" cy="11" r="7" stroke="currentColor" stroke-width="2"/>
+                  <path d="M10 7.5V11L12.5 12.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                  <path d="M8 2.5H12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                <span id="timer-display" class="timer-value">20s</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="progress-wrap">
+            <progress id="quiz-progress" class="quiz-progress" value="1" max="12" aria-label="Quiz completion progress"></progress>
+          </div>
+        </div>
+
+        <div class="question-body">
+          <h1 id="question-heading" class="question-title" tabindex="-1">Question text loads here.</h1>
+
+          <div id="options-group" class="options-grid" role="radiogroup" aria-labelledby="question-heading">
+            <!-- Option buttons injected safely via JS -->
+          </div>
+
+          <p id="selection-hint" class="selection-hint">
+            Select an option, then lock in your answer.
+          </p>
+        </div>
+
+        <div id="feedback-banner" class="feedback-banner" data-state="neutral" hidden>
+          <div class="feedback-header">
+            <span id="feedback-icon" class="feedback-icon" aria-hidden="true"></span>
+            <strong id="feedback-status" class="feedback-status"></strong>
+          </div>
+          <p id="feedback-explanation" class="feedback-explanation"></p>
+        </div>
+
+        <div class="quiz-actions">
+          <button type="button" id="lock-answer-btn" class="btn btn--secondary" disabled>
+            Lock Answer
+          </button>
+          <button type="button" id="next-question-btn" class="btn btn--primary" disabled>
+            <span>Next Question</span>
+            <span class="btn-arrow" aria-hidden="true">→</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- ==================== RESULTS SCREEN ==================== -->
+      <section id="results-screen" class="card results-card" aria-labelledby="results-heading" hidden>
+        <div class="results-hero">
+          <div class="progress-ring-wrapper">
+            <progress
+              id="results-ring"
+              class="progress-ring"
+              value="0"
+              max="100"
+              aria-label="Percentage score"
+              aria-valuetext="0%"
+            ></progress>
+            <div class="progress-ring-content" aria-hidden="true">
+              <span id="results-ring-percent" class="ring-percent">0%</span>
+              <span class="ring-caption">Accuracy</span>
+            </div>
+          </div>
+
+          <div class="results-summary-copy">
+            <span id="results-tier-badge" class="pill pill--mustard">Arena Complete</span>
+            <h1 id="results-heading" class="results-title" tabindex="-1">Your Arena Results</h1>
+            <p id="results-message" class="results-message"></p>
+          </div>
+        </div>
+
+        <dl class="results-metrics" aria-label="Score breakdown">
+          <div class="metric-card">
+            <dt class="metric-label">Final Score</dt>
+            <dd id="metric-score" class="metric-value">0 / 12</dd>
+          </div>
+          <div class="metric-card metric-card--correct">
+            <dt class="metric-label">Correct</dt>
+            <dd id="metric-correct" class="metric-value">0</dd>
+          </div>
+          <div class="metric-card metric-card--missed">
+            <dt class="metric-label">Incorrect / Unanswered</dt>
+            <dd id="metric-missed" class="metric-value">0</dd>
+          </div>
+          <div class="metric-card">
+            <dt class="metric-label">Percentage</dt>
+            <dd id="metric-percentage" class="metric-value">0%</dd>
+          </div>
+        </dl>
+
+        <div class="results-actions">
+          <button type="button" id="restart-quiz-btn" class="btn btn--primary btn--large">
+            <span>RESTART QUIZ</span>
+            <span class="btn-arrow" aria-hidden="true">↻</span>
+          </button>
+          <button type="button" id="back-welcome-btn" class="btn btn--ghost">
+            Back to Overview
+          </button>
+        </div>
+
+        <section class="review-section" aria-labelledby="review-heading">
+          <div class="review-header">
+            <h2 id="review-heading" class="review-heading">Question Review</h2>
+            <p id="review-summary-note" class="review-note">Review your choices and the correct answers below.</p>
+          </div>
+          <ol id="review-list" class="review-list">
+            <!-- Review cards injected safely via JS -->
+          </ol>
+        </section>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>QUIZORA · Interactive Knowledge Arena · Built with HTML5, CSS3 &amp; Vanilla JS</p>
+    </footer>
+  </div>
+
+  <!-- Centralized polite live announcer (never used for per-second timer ticks) -->
+  <div id="live-announcer" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
