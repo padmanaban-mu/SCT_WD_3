@@ -5,7 +5,7 @@
 Created as **Task 03** for the SkillCraft Technology Web Development Internship.
 
 ---
-## 🌐 Live Demo
+##  Live Demo
 
 [Visit QUIZORA](https://sct-wd-3.padmanabanm002.workers.dev/)
 ---
